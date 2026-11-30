@@ -30,7 +30,11 @@ case "$DEST_TYPE" in
     DEST_DIR="$SERV_ADDRESS/Movies"
     ;;
   Television)
-    DEST_DIR="$SERV_ADDRESS/Television"
+    if [[ "$SERV_TYPE" == jellyfin ]]; then
+      DEST_DIR="$SERV_ADDRESS/shows"
+    else
+      DEST_DIR="$SERV_ADDRESS/Television"
+    fi
     ;;
   *)
     echo "Invalid argument: $DEST_TYPE. Use 'Movies' or 'Television'."

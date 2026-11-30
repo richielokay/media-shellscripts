@@ -16,7 +16,7 @@ Valid commands start immediately. No arguments shows this documentation.
 
 Destinations:
   --local               ~/Videos/Movies/NAME or Television/NAME (created if needed)
-  --server jellyfin     /mnt/jellyfin/Movies/NAME or Television/NAME (default)
+  --server jellyfin     /mnt/jellyfin/Movies/NAME or shows/NAME (default)
   --server synology4    /mnt/synvideo/Movies/NAME or Television/NAME
   --server plexmedia    /mnt/plexmedia/Movies/NAME or Television/NAME
 Server roots must already be mounted and writable.
@@ -120,7 +120,10 @@ check_root() {
 resolve_destination() {
   case "$SERVER" in
     local) ROOT="$HOME/Videos"; mkdir -p -- "$ROOT"; DEST_DIR="$ROOT/$LIBRARY" ;;
-    jellyfin) ROOT=/mnt/jellyfin; DEST_DIR="$ROOT/$LIBRARY" ;;
+    jellyfin)
+      ROOT=/mnt/jellyfin
+      if [[ "$TYPE" == television ]]; then DEST_DIR="$ROOT/shows"; else DEST_DIR="$ROOT/$LIBRARY"; fi
+      ;;
     synology4) ROOT=/mnt/synvideo; DEST_DIR="$ROOT/$LIBRARY" ;;
     plexmedia) ROOT=/mnt/plexmedia; DEST_DIR="$ROOT/$LIBRARY" ;;
   esac
